@@ -8,7 +8,7 @@ import {
   medianCutWeighted,
   type Pixel,
   type WeightedColor,
-} from "@relaywright/median-cut";
+} from "@samalbanese/median-cut";
 
 export type AnalysisRequest =
   | {

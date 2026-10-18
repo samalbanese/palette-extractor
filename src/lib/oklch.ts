@@ -1,4 +1,4 @@
-import { srgbToOklab } from "@relaywright/median-cut";
+import { srgbToOklab } from "@samalbanese/median-cut";
 import type { RGB } from "./color";
 
 export interface Oklch {

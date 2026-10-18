@@ -1,4 +1,4 @@
-import type { ColorSpace, RGB } from "@relaywright/median-cut";
+import type { ColorSpace, RGB } from "@samalbanese/median-cut";
 import type { Axis } from "./splitMath";
 
 export const hex = ({ r, g, b }: RGB) =>

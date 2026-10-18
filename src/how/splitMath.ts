@@ -1,4 +1,4 @@
-import type { Pixel, RGB, SplitStep } from "@relaywright/median-cut";
+import type { Pixel, RGB, SplitStep } from "@samalbanese/median-cut";
 
 export type Axis = 0 | 1 | 2;
 export type SplitRule = "population" | "volume";

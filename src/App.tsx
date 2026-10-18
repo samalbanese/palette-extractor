@@ -120,7 +120,7 @@ const samples: Source[] = [
     src: sunset,
     name: "Coastal color",
     credit: "Palette Extractor",
-    creditUrl: "https://github.com/relaywright/palette-extractor",
+    creditUrl: "https://github.com/samalbanese/palette-extractor",
   },
 ];
 const tabs = [
@@ -592,7 +592,7 @@ export default function App() {
             <i /> Local by design
           </span>
           <a
-            href="https://github.com/relaywright/palette-extractor"
+            href="https://github.com/samalbanese/palette-extractor"
             target="_blank"
             rel="noreferrer"
           >
@@ -1135,11 +1135,11 @@ export default function App() {
           never leave this browser.
         </span>
         <a
-          href="https://github.com/relaywright"
+          href="https://github.com/samalbanese"
           target="_blank"
           rel="noreferrer"
         >
-          A small tool by relaywright <Icon name="arrow" size={14} />
+          A small tool by Sam Albanese <Icon name="arrow" size={14} />
         </a>
       </footer>
       <span className="sr-only" role="status" aria-live="polite">

@@ -1,4 +1,4 @@
-import type { Pixel } from "@relaywright/median-cut";
+import type { Pixel } from "@samalbanese/median-cut";
 
 export type DitherMode = "none" | "ordered" | "floyd-steinberg";
 

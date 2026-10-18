@@ -1,4 +1,4 @@
-import type { ColorSpace, SplitStep } from "@relaywright/median-cut";
+import type { ColorSpace, SplitStep } from "@samalbanese/median-cut";
 import { boxCorners, project, type ViewFit } from "../stage/math";
 import { drawTrace, stepEdges } from "../stage/trace";
 import type { OverlayView } from "./CubeFigure";

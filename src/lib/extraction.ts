@@ -5,7 +5,7 @@ import {
   type Pixel,
   type SplitStep,
   type WeightedColor,
-} from "@relaywright/median-cut";
+} from "@samalbanese/median-cut";
 import { colorDistanceSq, type RGB } from "./color";
 
 const TRANSPARENT =

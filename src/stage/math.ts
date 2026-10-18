@@ -2,7 +2,7 @@ import {
   oklabCoords,
   type ColorSpace,
   type Pixel,
-} from "@relaywright/median-cut";
+} from "@samalbanese/median-cut";
 import { NO_SWATCH } from "../lib/stageGroups";
 
 /**

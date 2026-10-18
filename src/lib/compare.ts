@@ -1,4 +1,4 @@
-import { oklabDistance } from "@relaywright/median-cut";
+import { oklabDistance } from "@samalbanese/median-cut";
 import type { RGB } from "./color";
 
 /**

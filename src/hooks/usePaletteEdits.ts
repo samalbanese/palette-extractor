@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useReducer } from "react";
-import { oklabDistance } from "@relaywright/median-cut";
+import { oklabDistance } from "@samalbanese/median-cut";
 import { type RGB, rgbToHex } from "../lib/color";
 import { SAME_COLOR_DISTANCE } from "../lib/compare";
 

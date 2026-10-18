@@ -6,7 +6,7 @@ import {
   type Pixel,
   type SplitStep,
   type WeightedColor,
-} from "@relaywright/median-cut";
+} from "@samalbanese/median-cut";
 import { STAGE_SAMPLE_LIMIT, type StageSamples } from "../lib/extraction";
 import { ALPHA_MIN } from "./dither";
 

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import type { Pixel } from "@relaywright/median-cut";
+import type { Pixel } from "@samalbanese/median-cut";
 import { BAYER_4X4, FLOYD_STEINBERG, nearestIndex, reproject } from "./dither";
 
 const PALETTE: Pixel[] = [

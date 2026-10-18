@@ -1,4 +1,4 @@
-import type { WeightedColor } from "@relaywright/median-cut";
+import type { WeightedColor } from "@samalbanese/median-cut";
 import type { Analysis } from "./analysis";
 import type { AnalysisReply, AnalysisRequest } from "./analysis.worker";
 

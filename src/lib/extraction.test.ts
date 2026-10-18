@@ -4,7 +4,7 @@ import {
   oklabCoords,
   type ColorSpace,
   type Pixel,
-} from "@relaywright/median-cut";
+} from "@samalbanese/median-cut";
 import { colorDistanceSq, type RGB } from "./color";
 import {
   PINNED_BOX,

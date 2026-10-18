@@ -1,5 +1,5 @@
 import { type RGB, relativeLuminance, rgbToHsl } from "./color";
-import { oklabDistance } from "@relaywright/median-cut";
+import { oklabDistance } from "@samalbanese/median-cut";
 import { contrastRatio } from "./contrast";
 
 /** Choose roles only from the extracted palette. Never invent an accessible pair. */

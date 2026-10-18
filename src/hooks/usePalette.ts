@@ -22,7 +22,7 @@ import {
   oklabDistance,
   type ColorSpace,
   type WeightedColor,
-} from "@relaywright/median-cut";
+} from "@samalbanese/median-cut";
 import type { Source } from "./useImageSource";
 
 const HIGHLIGHT_DURATION_MS = 1500;

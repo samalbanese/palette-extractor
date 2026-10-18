@@ -518,7 +518,7 @@ test.describe("on a touch phone", () => {
   });
 });
 
-const SITE = "https://palette-extractor.relaywright.workers.dev/";
+const SITE = "https://palette.samalbanese.com/";
 const PREVIEW_TAGS = [
   "og:type",
   "og:site_name",

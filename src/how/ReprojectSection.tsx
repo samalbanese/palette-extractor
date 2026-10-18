@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import type { Pixel, WeightedColor } from "@relaywright/median-cut";
+import type { Pixel, WeightedColor } from "@samalbanese/median-cut";
 import { Choice, Stepper } from "./controls";
 import { reproject, type DitherMode } from "./dither";
 import { Chip, Section, type PageData } from "./Section";

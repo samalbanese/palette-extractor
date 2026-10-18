@@ -1,5 +1,5 @@
 import { useLayoutEffect, useMemo, useRef, useState } from "react";
-import type { ColorSpace } from "@relaywright/median-cut";
+import type { ColorSpace } from "@samalbanese/median-cut";
 import type { StageSamples } from "../lib/extraction";
 import { create as createGL } from "../stage/renderer";
 import { create as create2D } from "../stage/painter2d";

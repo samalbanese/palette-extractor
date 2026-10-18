@@ -1,4 +1,4 @@
-# @relaywright/median-cut
+# @samalbanese/median-cut
 
 A from-scratch median-cut color quantizer for reducing an image's pixels
 to a small palette. It has an optional OKLab perceptual mode, so grouping
@@ -9,13 +9,13 @@ from the input, never an averaged color that appears nowhere in the source.
 ## Install
 
 ```sh
-npm install @relaywright/median-cut
+npm install @samalbanese/median-cut
 ```
 
 ## Example
 
 ```js
-import { medianCut } from "@relaywright/median-cut";
+import { medianCut } from "@samalbanese/median-cut";
 
 const canvas = document.createElement("canvas");
 canvas.width = img.width;
@@ -56,7 +56,7 @@ Types: `RGB` (`{ r, g, b }`), `Pixel` (`[r, g, b]` tuple), `Oklab`
 visualizing the algorithm. Pass `assignments: true`:
 
 ```ts
-import { medianCutTrace } from "@relaywright/median-cut";
+import { medianCutTrace } from "@samalbanese/median-cut";
 
 const { steps, result, assignments } = medianCutTrace(pixels, 6, {
   assignments: true,
@@ -98,7 +98,7 @@ needed for the output.
 ## Demo
 
 See it running on real images at the
-[Palette Extractor live demo](https://palette-extractor.relaywright.workers.dev/).
-[How median cut works](https://palette-extractor.relaywright.workers.dev/how.html)
+[Palette Extractor live demo](https://palette.samalbanese.com/).
+[How median cut works](https://palette.samalbanese.com/how.html)
 runs this package on your own photo and steps through every split, with
 histograms, population against volume scoring, and the OKLab option.

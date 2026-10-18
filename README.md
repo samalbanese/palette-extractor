@@ -1,13 +1,13 @@
 # Palette Extractor
 
-[![CI](https://github.com/relaywright/palette-extractor/actions/workflows/ci.yml/badge.svg)](https://github.com/relaywright/palette-extractor/actions/workflows/ci.yml)
+[![CI](https://github.com/samalbanese/palette-extractor/actions/workflows/ci.yml/badge.svg)](https://github.com/samalbanese/palette-extractor/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 https://github.com/user-attachments/assets/f39be4b6-78ec-45c8-9eb2-a0a1be1afc3e
 
 **Color, pulled into focus.** A private color studio that takes an image from inspiration to usable design values. Upload a photo, explore its palette, see it applied to an identity, and take the colors straight into your next project.
 
-[Open the live app](https://palette-extractor.relaywright.workers.dev/)
+[Open the live app](https://palette.samalbanese.com/)
 
 ![A desert photo lifts into a 3D cloud of its colors and lands as six swatches; hovering a swatch lights its pixels, a hue slider recolors the dunes live, a loupe pins an exact pixel, and a coastal photo replaces it](.github/demo.webp)
 
@@ -46,7 +46,7 @@ https://github.com/user-attachments/assets/f39be4b6-78ec-45c8-9eb2-a0a1be1afc3e
 
 ![The How it works panel: 20,000 sampled pixels in an RGB cube while median-cut boxes split step by step into six color groups](.github/how-it-works.webp)
 
-[Read how median cut works](https://palette-extractor.relaywright.workers.dev/how.html), an interactive walkthrough that runs the quantizer on your own photo.
+[Read how median cut works](https://palette.samalbanese.com/how.html), an interactive walkthrough that runs the quantizer on your own photo.
 
 ```mermaid
 flowchart LR
@@ -104,7 +104,7 @@ src/
 public/sw.js         The offline worker (each build fills in its file list)
 packages/
   median-cut/        The quantizer, published standalone as
-                     @relaywright/median-cut, with its own README
+                     @samalbanese/median-cut, with its own README
 tests/               Browser tests, one file per feature
 scripts/             Build checks: bundle budget, service worker build
 ```

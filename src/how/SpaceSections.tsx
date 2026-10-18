@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import type { ColorSpace } from "@relaywright/median-cut";
+import type { ColorSpace } from "@samalbanese/median-cut";
 import { CubeFigure, RotateControl, START_ANGLE } from "./CubeFigure";
 import { count, css, hex, AXIS_LETTERS } from "./format";
 import { drawFinal } from "./overlay";

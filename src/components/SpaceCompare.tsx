@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { rgbToHex, type RGB } from "../lib/color";
 import { alignPalettes, changedColumns } from "../lib/compare";
 import { extractPaletteDetailed } from "../lib/extract";
-import type { ColorSpace } from "@relaywright/median-cut";
+import type { ColorSpace } from "@samalbanese/median-cut";
 import "./touch.css";
 
 /** The palette a color space produces for this photo, locked colors first. */

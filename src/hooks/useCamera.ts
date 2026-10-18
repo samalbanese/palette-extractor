@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import type { ColorSpace } from "@relaywright/median-cut";
+import type { ColorSpace } from "@samalbanese/median-cut";
 import type { RGB } from "../lib/color";
 import { runInWorker, type ExtractionDetail } from "../lib/extract";
 
