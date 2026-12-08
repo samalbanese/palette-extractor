@@ -77,8 +77,8 @@ export function Section({
   return (
     <section id={id} className="how-section" aria-labelledby={`${id}-title`}>
       <div className="how-copy">
-        <p className="how-eyebrow">{number} of 9</p>
         <h2 id={`${id}-title`}>{title}</h2>
+        <p className="how-eyebrow">{number} of 9</p>
         {children}
       </div>
       <figure

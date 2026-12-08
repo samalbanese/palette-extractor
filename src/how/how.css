@@ -76,16 +76,15 @@
 }
 .how-eyebrow {
   font: 500 12px var(--font-mono);
-  letter-spacing: 1px;
-  text-transform: uppercase;
   color: #a5a7a8;
+  margin: 0;
 }
 .how-copy h2 {
   font-size: 28px;
   font-weight: 500;
   line-height: 1.2;
   letter-spacing: -0.9px;
-  margin: 10px 0 16px;
+  margin: 0 0 6px;
 }
 .how-copy p:not(.how-eyebrow) {
   font-size: 16px;

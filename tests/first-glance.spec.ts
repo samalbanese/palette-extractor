@@ -78,7 +78,7 @@ test("the cube control is an action that matches what the cube is doing", async 
   await ready(page);
   await page.getByRole("tab", { name: "How it works" }).click();
   await expect(
-    page.getByText("LIVE EXTRACTION TRACE", { exact: true }),
+    page.getByText("Live extraction trace", { exact: true }),
   ).toBeVisible();
   await expect(page.getByRole("button", { name: "Static view" })).toHaveCount(
     0,
@@ -87,13 +87,13 @@ test("the cube control is an action that matches what the cube is doing", async 
   await page
     .getByRole("button", { name: "Stop animation", exact: true })
     .click();
-  await expect(page.getByText("STATIC VIEW", { exact: true })).toBeVisible();
+  await expect(page.getByText("Static view", { exact: true })).toBeVisible();
 
   await page
     .getByRole("button", { name: "Play animation", exact: true })
     .click();
   await expect(
-    page.getByText("LIVE EXTRACTION TRACE", { exact: true }),
+    page.getByText("Live extraction trace", { exact: true }),
   ).toBeVisible();
 });
 
@@ -104,7 +104,7 @@ test("with reduced motion the cube is static and offers no animation control", a
   await page.goto("/");
   await ready(page);
   await page.getByRole("tab", { name: "How it works" }).click();
-  await expect(page.getByText("STATIC VIEW", { exact: true })).toBeVisible();
+  await expect(page.getByText("Static view", { exact: true })).toBeVisible();
   await expect(page.getByRole("button", { name: /animation/ })).toHaveCount(0);
 });
 
@@ -137,7 +137,7 @@ test("with reduced motion the animation control never appears, not even for a fr
   await page.goto("/");
   await ready(page);
   await page.getByRole("tab", { name: "How it works" }).click();
-  await expect(page.getByText("STATIC VIEW", { exact: true })).toBeVisible();
+  await expect(page.getByText("Static view", { exact: true })).toBeVisible();
   expect(
     await page.evaluate(
       () => (window as unknown as { sawControl: boolean }).sawControl,
@@ -293,7 +293,7 @@ test("no filler eyebrows or em dashes on any tab, and the export heading says wh
 // Secondary metadata may use a smaller mono size; everything else is
 // supporting text. Illustrations draw their own type and are exempt.
 const METADATA =
-  ".swatch-select, .section-label h2 > span, .section-label h2 b, .tab-tag, .step-list b, .cube-topline, .cube-bottomline, .cube-legend, .code-heading, .image-caption a";
+  ".swatch-select, .section-label h2 > span, .section-label h2 b, .step-list b, .cube-topline, .cube-bottomline, .cube-legend, .code-heading, .image-caption a";
 const ILLUSTRATION = ".sr-only, .brand-preview, .low-contrast-art";
 
 // Every visible text node below its floor, plus small form controls,

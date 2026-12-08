@@ -1103,9 +1103,6 @@ export default function App() {
               >
                 <Icon name={tab.icon} size={17} />
                 {tab.label}
-                {tab.id === "algorithm" && (
-                  <span className="tab-tag">LIVE</span>
-                )}
               </button>
             ))}
           </div>

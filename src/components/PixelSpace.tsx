@@ -358,11 +358,9 @@ export function PixelSpace({ samples, steps, colorSpace }: PixelSpaceProps) {
         <div className="algorithm-canvas">
           <div className="cube-topline">
             <span>
-              {colorSpace === "oklab"
-                ? "OKLAB / COLOR SPACE"
-                : "RGB / COLOR SPACE"}
+              {colorSpace === "oklab" ? "OKLab color space" : "RGB color space"}
             </span>
-            <span>{animate ? "LIVE EXTRACTION TRACE" : "STATIC VIEW"}</span>
+            <span>{animate ? "Live extraction trace" : "Static view"}</span>
           </div>
           <div
             ref={hostRef}

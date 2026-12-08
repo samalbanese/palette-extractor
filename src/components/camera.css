@@ -33,6 +33,7 @@
   height: 8px;
   border-radius: 50%;
   background: #eeede8;
+  /* ui-smells-allow US4: this badge renders only while the camera is starting or live, so the pulse is the recording light */
   animation: camera-pulse 1.6s ease-in-out infinite;
 }
 .camera-close {

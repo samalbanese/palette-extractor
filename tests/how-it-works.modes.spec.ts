@@ -583,7 +583,7 @@ test.describe("controls, with motion", () => {
     await expect(
       page.getByRole("button", { name: "Stop animation", exact: true }),
     ).toBeVisible();
-    await expect(page.getByText("LIVE EXTRACTION TRACE")).toBeVisible();
+    await expect(page.getByText("Live extraction trace")).toBeVisible();
 
     // Arrow keys move the scrubber; focusing it already paused autoplay.
     await scrubTo(page, 2);
@@ -636,7 +636,7 @@ test.describe("controls, with motion", () => {
       await ready(page);
       await uploadBands(page);
       await openPanel(page, testInfo);
-      await expect(page.getByText("LIVE EXTRACTION TRACE")).toBeVisible();
+      await expect(page.getByText("Live extraction trace")).toBeVisible();
       const box = (await slider(page).boundingBox())!;
       await page.touchscreen.tap(
         box.x + box.width * 0.82,
@@ -645,7 +645,7 @@ test.describe("controls, with motion", () => {
       await expect(
         page.getByRole("button", { name: "Play animation", exact: true }),
       ).toBeVisible();
-      await expect(page.getByText("STATIC VIEW")).toBeVisible();
+      await expect(page.getByText("Static view")).toBeVisible();
       await expect(slider(page)).toHaveValue("4");
       await drawnStep(page, 4);
       expectStep(await readLayers(page), trace, 4);

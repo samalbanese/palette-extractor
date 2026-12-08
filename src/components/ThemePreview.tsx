@@ -129,6 +129,7 @@ export function ThemePreview({
       >
         <div className="brand-nav">
           <strong>
+            {/* ui-smells-allow US5: the sample brand's logo mark inside the theme preview */}
             <span className="brand-symbol">✳</span> fieldnotes
           </strong>
           <span>Objects &amp; observations</span>

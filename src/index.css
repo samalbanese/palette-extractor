@@ -390,7 +390,6 @@ code {
   background: #aac5b4;
   border-radius: 50%;
   box-shadow: 0 0 12px #aac5b430;
-  animation: breathe 3s ease-in-out infinite;
 }
 .intro {
   display: flex;
@@ -1125,14 +1124,6 @@ select {
 .workbench-nav > button:hover {
   color: #f2f0eb;
 }
-.tab-tag {
-  font: 8px var(--font-mono);
-  color: #b7c7bf;
-  background: #aac5b414;
-  border: 1px solid #aac5b42a;
-  padding: 2px 4px;
-  border-radius: 3px;
-}
 .tool-panel {
   padding: 28px 0 36px;
   min-height: 390px;
@@ -1573,7 +1564,6 @@ select {
   display: flex;
   justify-content: space-between;
   font: 9px var(--font-mono);
-  letter-spacing: 1px;
   color: #b5b9b9;
   pointer-events: none;
 }
@@ -1655,11 +1645,6 @@ select {
   to {
     opacity: 1;
     transform: scale(1);
-  }
-}
-@keyframes breathe {
-  50% {
-    opacity: 0.45;
   }
 }
 @keyframes spin {
@@ -1876,9 +1861,6 @@ select {
   .workbench-nav > button {
     font-size: 11px;
     gap: 6px;
-  }
-  .tab-tag {
-    display: none;
   }
   .site-footer {
     align-items: start;
@@ -2507,7 +2489,6 @@ select {
   .swatch-select,
   .section-label h2 > span,
   .section-label h2 b,
-  .tab-tag,
   .step-list b,
   .cube-topline,
   .cube-bottomline,

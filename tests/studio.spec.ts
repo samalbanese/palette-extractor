@@ -255,7 +255,7 @@ test("algorithm and contrast tools work with keyboard tabs and reduced motion", 
     "aria-selected",
     "true",
   );
-  await expect(page.getByText("STATIC VIEW", { exact: true })).toBeVisible();
+  await expect(page.getByText("Static view", { exact: true })).toBeVisible();
   await expect(page.locator(".algorithm-canvas .trace-points")).toBeVisible();
   await expect(
     page.getByRole("button", { name: "Replay", exact: true }),
@@ -350,7 +350,7 @@ test("the color space switch is keyboard operable and updates the how-it-works c
   await ready(page);
   await page.getByRole("tab", { name: "How it works" }).click();
   await expect(
-    page.getByText("RGB / COLOR SPACE", { exact: true }),
+    page.getByText("RGB color space", { exact: true }),
   ).toBeVisible();
 
   await page.getByRole("radio", { name: "RGB", exact: true }).focus();
@@ -360,7 +360,7 @@ test("the color space switch is keyboard operable and updates the how-it-works c
   ).toBeChecked();
   await ready(page);
   await expect(
-    page.getByText("OKLAB / COLOR SPACE", { exact: true }),
+    page.getByText("OKLab color space", { exact: true }),
   ).toBeVisible();
 });
 
