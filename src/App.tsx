@@ -452,7 +452,7 @@ export default function App() {
           disabled={camera !== "off"}
           onClick={() => setCamera("starting")}
         >
-          <Icon name="image" /> Use camera
+          <Icon name="camera" /> Use camera
         </button>
       )}
     </div>
@@ -464,7 +464,7 @@ export default function App() {
   const sourceControls = (
     <>
       <div className="sample-row">
-        <span>Try a different mood</span>
+        <span>Try another photo</span>
         <div>
           {samples.map((sample) => (
             <button
@@ -589,23 +589,21 @@ export default function App() {
         </a>
         <div className="header-right">
           <span className="local-badge">
-            <i /> Local by design
+            <Icon name="shield" size={14} /> Local by design
           </span>
           <a
             href="https://github.com/samalbanese/palette-extractor"
             target="_blank"
             rel="noreferrer"
           >
-            View source <Icon name="arrow" size={14} />
+            View source
           </a>
         </div>
       </header>
       <main>
         <section className="intro">
           <div>
-            <h1>
-              Color, pulled into focus<span>.</span>
-            </h1>
+            <h1>Color, pulled into focus.</h1>
             <p>Find the colors worth keeping. Make something with them.</p>
           </div>
           {!phone && captureActions}
@@ -638,9 +636,7 @@ export default function App() {
           <Atmosphere palette={palette.detail.colors} />
           <section className="source-panel" aria-labelledby="source-heading">
             <div className="section-label">
-              <h2 id="source-heading">
-                <span>01</span> The source
-              </h2>
+              <h2 id="source-heading">The source</h2>
               <fieldset
                 className="colorspace-switch"
                 disabled={!source || busy}
@@ -667,20 +663,15 @@ export default function App() {
                   </label>
                 </span>
               </fieldset>
-              <button
-                className="text-button source-upload"
-                onClick={() => fileInput.current?.click()}
-              >
-                {phone ? (
-                  <>
-                    <Icon name="upload" size={14} /> Upload
-                  </>
-                ) : (
-                  <>
-                    Replace <Icon name="arrow" size={14} />
-                  </>
-                )}
-              </button>
+              {/* Wider screens upload from the header's Upload image. */}
+              {phone && (
+                <button
+                  className="text-button source-upload"
+                  onClick={() => fileInput.current?.click()}
+                >
+                  <Icon name="upload" size={14} /> Upload
+                </button>
+              )}
             </div>
             <div className={`source-frame ${busy ? "is-processing" : ""}`}>
               {loaded || source ? (
@@ -831,9 +822,7 @@ export default function App() {
           <section className="palette-panel" aria-labelledby="palette-heading">
             <div className="section-label">
               <div className="palette-title">
-                <h2 id="palette-heading">
-                  <span>02</span> The palette <b>{colors.length}</b>
-                </h2>
+                <h2 id="palette-heading">The palette</h2>
                 <p className="color-comparison">
                   {comparison &&
                     `${comparison.changed} of ${comparison.total} colors changed`}
@@ -964,7 +953,7 @@ export default function App() {
               {/* Keyed to the chosen photo rather than the finished palette, so
                   the hint already reads right while the first one loads. */}
               {source && locked.length === 0
-                ? "Bar widths show color-group share of the sampled image."
+                ? "Each bar's width is that color group's share of the photo."
                 : source
                   ? "Pinned colors stay with you. Distribution is hidden while colors are locked."
                   : "Shared colors are preserved. Add an image to explore further."}{" "}
@@ -997,6 +986,66 @@ export default function App() {
                 </PanelBoundary>
               </div>
             )}
+            <div className="palette-dock">
+              <div
+                className={`inspector ${selected ? "" : "is-pending"}`}
+                aria-hidden={!selected || undefined}
+              >
+                <i style={{ background: rgbToHex(inspected) }} />
+                <span>{inspectedName}</span>
+                {[
+                  rgbToHex(inspected),
+                  formatRgb(inspected),
+                  formatHsl(rgbToHsl(inspected)),
+                ].map((value) => (
+                  <button
+                    key={value}
+                    onClick={() => copy(value, `inspector ${value}`)}
+                    aria-label={`Copy ${value} from inspector`}
+                    disabled={!selected}
+                  >
+                    <code>
+                      {copied === `inspector ${value}` ? "Copied!" : value}
+                    </code>
+                  </button>
+                ))}
+              </div>
+              <div className="dock-actions">
+                <button
+                  className="button secondary"
+                  onClick={() => copy(exportPalette(colors, format), "dock")}
+                  disabled={busy || !selected}
+                >
+                  <Icon name={copied === "dock" ? "check" : "copy"} size={16} />
+                  {copied === "dock" ? "Copied" : "Copy palette"}
+                </button>
+                <button
+                  className="button quiet"
+                  onClick={() =>
+                    copy(
+                      location.origin +
+                        location.pathname +
+                        encodePaletteHash(colors),
+                      "share",
+                    )
+                  }
+                  disabled={busy || !selected}
+                >
+                  <Icon
+                    name={copied === "share" ? "check" : "link"}
+                    size={16}
+                  />
+                  {copied === "share" ? "Link copied" : "Share"}
+                </button>
+                <button
+                  className="button quiet"
+                  onClick={() => void saveCard()}
+                  disabled={busy || !selected}
+                >
+                  <Icon name="download" size={16} /> Save PNG
+                </button>
+              </div>
+            </div>
           </section>
         </div>
         {phone && (
@@ -1005,63 +1054,6 @@ export default function App() {
             {sourceControls}
           </div>
         )}
-        <div className="palette-dock">
-          <div
-            className={`inspector ${selected ? "" : "is-pending"}`}
-            aria-hidden={!selected || undefined}
-          >
-            <i style={{ background: rgbToHex(inspected) }} />
-            <span>{inspectedName}</span>
-            {[
-              rgbToHex(inspected),
-              formatRgb(inspected),
-              formatHsl(rgbToHsl(inspected)),
-            ].map((value) => (
-              <button
-                key={value}
-                onClick={() => copy(value, `inspector ${value}`)}
-                aria-label={`Copy ${value} from inspector`}
-                disabled={!selected}
-              >
-                <code>
-                  {copied === `inspector ${value}` ? "Copied!" : value}
-                </code>
-              </button>
-            ))}
-          </div>
-          <div className="dock-actions">
-            <button
-              className="button quiet"
-              onClick={() =>
-                copy(
-                  location.origin +
-                    location.pathname +
-                    encodePaletteHash(colors),
-                  "share",
-                )
-              }
-              disabled={busy || !selected}
-            >
-              <Icon name={copied === "share" ? "check" : "link"} size={16} />
-              {copied === "share" ? "Link copied" : "Share"}
-            </button>
-            <button
-              className="button quiet"
-              onClick={() => void saveCard()}
-              disabled={busy || !selected}
-            >
-              <Icon name="download" size={16} /> Save PNG
-            </button>
-            <button
-              className="button secondary"
-              onClick={() => copy(exportPalette(colors, format), "dock")}
-              disabled={busy || !selected}
-            >
-              <Icon name={copied === "dock" ? "check" : "copy"} size={16} />
-              {copied === "dock" ? "Copied" : "Copy palette"}
-            </button>
-          </div>
-        </div>
         <section className="workbench" aria-label="Explore your palette">
           <div
             className="workbench-nav"
@@ -1136,7 +1128,7 @@ export default function App() {
           target="_blank"
           rel="noreferrer"
         >
-          A small tool by Sam Albanese <Icon name="arrow" size={14} />
+          A small tool by Sam Albanese
         </a>
       </footer>
       <span className="sr-only" role="status" aria-live="polite">

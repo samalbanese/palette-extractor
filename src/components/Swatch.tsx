@@ -91,7 +91,8 @@ export function Swatch({
             aria-pressed={selected}
           >
             <span>
-              {String(index + 1).padStart(2, "0")}
+              {/* The number is the key that selects this swatch. */}
+              {index + 1}
               {edited && <i className="edit-marker" />}
             </span>
             <span>
@@ -139,7 +140,7 @@ export function Swatch({
             aria-label={`Copy ${value}`}
           >
             <code>{copied === copyKey ? "Copied!" : value}</code>
-            <Icon name={copied === copyKey ? "check" : "copy"} size={13} />
+            <Icon name={copied === copyKey ? "check" : "copy"} size={15} />
           </button>
         </div>
       </div>

@@ -15,7 +15,7 @@
   min-height: 29px;
   padding: 0 11px;
   border-radius: 15px;
-  font-size: 11px;
+  font-size: 12px;
   /* A fixed dark pill: a tint of the swatch's own label color would sink
      below text contrast on mid-tone swatches. */
   color: #f1eee8;

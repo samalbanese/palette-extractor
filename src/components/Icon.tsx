@@ -14,7 +14,8 @@ type IconName =
   | "refresh"
   | "close"
   | "shield"
-  | "swap";
+  | "swap"
+  | "camera";
 const paths: Record<IconName, string> = {
   upload: "M12 16V3m-5 5 5-5 5 5M4 15v5h16v-5",
   arrow: "M5 12h14m-5-5 5 5-5 5",
@@ -33,6 +34,7 @@ const paths: Record<IconName, string> = {
   close: "m6 6 12 12M6 18 18 6",
   shield: "m12 2 8 3v6c0 5-8 11-8 11S4 16 4 11V5l8-3Zm-4 9 3 3 5-6",
   swap: "M4 7h16m-4-4 4 4-4 4M20 17H4m4-4-4 4 4 4",
+  camera: "M3 8h4l2-3h6l2 3h4v12H3zM12 17a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7Z",
 };
 export function Icon({ name, size = 18 }: { name: IconName; size?: number }) {
   return (

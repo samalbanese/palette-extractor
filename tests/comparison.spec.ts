@@ -50,7 +50,7 @@ function headings(page: Page) {
 for (const width of [
   360, 375, 390, 580, 581, 699, 700, 759, 760, 768, 850, 851, 1440,
 ])
-  test(`the color space switch sits beside Replace at ${width}px`, async ({
+  test(`the color space switch ends the source row at ${width}px`, async ({
     page,
   }) => {
     await page.setViewportSize({ width, height: 900 });
@@ -62,25 +62,28 @@ for (const width of [
     await expect(group).toBeInViewport();
     const row = await page.evaluate(() => {
       const row = document.querySelector(".source-panel > .section-label")!;
-      const [title, fieldset, replace] = [...row.children].map((el) =>
-        el.getBoundingClientRect(),
-      );
-      const centers = [title, fieldset, replace].map(
-        (r) => r.top + r.height / 2,
-      );
+      const rects = [...row.children].map((el) => el.getBoundingClientRect());
+      const [, fieldset, upload] = rects;
+      const centers = rects.map((r) => r.top + r.height / 2);
       const legend = row.querySelector("legend")!.getBoundingClientRect();
+      const end = row.getBoundingClientRect().right;
+      const button = row.querySelector("button");
       return {
         order: [...row.children].map((el) => el.tagName),
-        replaceText: row.lastElementChild!.textContent!.trim(),
+        uploadText: button ? button.textContent!.trim() : null,
         spread: Math.max(...centers) - Math.min(...centers),
-        gap: replace.left - fieldset.right,
-        overflow: replace.right - row.getBoundingClientRect().right,
+        // Phones keep Upload after the switch; wider screens end on the switch.
+        gap: upload ? upload.left - fieldset.right : end - fieldset.right,
+        overflow: rects[rects.length - 1].right - end,
         legendHidden: legend.width <= 1 && legend.height <= 1,
       };
     });
-    expect(row.order).toEqual(["H2", "FIELDSET", "BUTTON"]);
-    // Phones label it plainly as the way to upload.
-    expect(row.replaceText).toBe(width <= 580 ? "Upload" : "Replace");
+    const phone = width <= 580;
+    expect(row.order).toEqual(
+      phone ? ["H2", "FIELDSET", "BUTTON"] : ["H2", "FIELDSET"],
+    );
+    // Phones upload from this row; wider screens use the intro's Upload image.
+    expect(row.uploadText).toBe(phone ? "Upload" : null);
     expect(row.overflow).toBeLessThanOrEqual(0.5);
     expect(row.spread).toBeLessThanOrEqual(2);
     expect(row.gap).toBeGreaterThanOrEqual(0);

@@ -165,7 +165,7 @@ for (const space of ["RGB", "Perceptual"]) {
       );
     expect(boxes).toHaveLength(2);
     const [first, second] = boxes;
-    expect(first.text).toContain(space === "RGB" ? "RGB" : "OKLAB");
+    expect(first.text).toContain(space === "RGB" ? "RGB" : "OKLab");
     expect(intersects(first, second)).toBe(false);
     // Side by side they need a clear gap; stacked, a clear line gap.
     const apart = Math.max(

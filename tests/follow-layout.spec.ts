@@ -312,13 +312,20 @@ test.describe("desktop", () => {
     ).toBe("static");
   });
 
-  test("Replace keeps its quiet label on wide screens", async ({ page }) => {
+  test("wide screens upload from the intro, not the source row", async ({
+    page,
+  }) => {
     await page.goto("/");
     await ready(page);
+    const upload = page
+      .locator(".intro")
+      .getByRole("button", { name: "Upload image" });
+    await expect(upload).toBeVisible();
+    const chooser = page.waitForEvent("filechooser");
+    await upload.click();
+    await chooser;
     await expect(
-      page
-        .locator(".source-panel > .section-label")
-        .getByRole("button", { name: "Replace", exact: true }),
-    ).toBeVisible();
+      page.locator(".source-panel > .section-label").getByRole("button"),
+    ).toHaveCount(0);
   });
 });

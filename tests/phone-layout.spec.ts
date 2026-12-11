@@ -157,10 +157,11 @@ test.describe("phone layout", () => {
           (selector) => !!moved.querySelector(selector),
         ),
         afterHint: follows(document.querySelector(".palette-hint")!, moved),
-        beforeDock: follows(moved, document.querySelector(".palette-dock")!),
+        // The palette owns its inspector and copy actions, so they come first.
+        afterDock: follows(document.querySelector(".palette-dock")!, moved),
       };
     });
-    expect(order).toEqual({ holds: true, afterHint: true, beforeDock: true });
+    expect(order).toEqual({ holds: true, afterHint: true, afterDock: true });
     // Upload stays in the source row as the upload path above the fold.
     const upload = page
       .locator(".source-panel > .section-label")

@@ -270,9 +270,24 @@
 :root {
   --font-sans: "Schibsted Grotesk", sans-serif;
   --font-mono: "Spline Sans Mono", monospace;
+  /* Neutrals, warm-tinted like the paper. Ink steps: primary text, helper
+     text that still has to read as live, and quiet metadata. */
+  --paper: #111315;
+  --ink: #f1f0eb;
+  --ink-strong: #faf9f4;
+  --ink-2: #c4c5c1;
+  --ink-3: #a1a3a4;
+  --line: #303336;
+  --raised: #222527;
+  --raised-line: #393c3e;
+  --raised-active: #3b3e40;
+  --focus: #e4c397;
+  --safe: #aac5b4;
   color-scheme: dark;
   font-family: var(--font-sans);
-  color: #f1f0eb;
+  color: var(--ink);
+  /* The same value as --paper, written out: the atmosphere test reads the
+     page color from this line. */
   background: #111315;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
@@ -313,7 +328,7 @@ a:focus-visible,
 select:focus-visible,
 input:focus-visible,
 [tabindex]:focus-visible {
-  outline: 2px solid #e4c397;
+  outline: 2px solid var(--focus);
 }
 a {
   color: inherit;
@@ -331,11 +346,11 @@ code {
   padding: 0 64px;
 }
 .site-header {
-  height: 100px;
+  height: 80px;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  border-bottom: 1px solid #303234;
+  border-bottom: 1px solid var(--line);
 }
 .wordmark {
   display: flex;
@@ -369,34 +384,36 @@ code {
 }
 .header-right {
   display: flex;
-  gap: 29px;
+  gap: 28px;
   align-items: center;
   font-size: 12px;
-  color: #b5b6b6;
+  color: var(--ink-2);
 }
 .header-right a {
   display: flex;
-  gap: 9px;
+  gap: 8px;
   align-items: center;
+  min-height: 44px;
+}
+.header-right a:hover {
+  color: var(--ink-strong);
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
 .local-badge {
   display: flex;
   gap: 8px;
   align-items: center;
 }
-.local-badge i {
-  width: 6px;
-  height: 6px;
-  background: #aac5b4;
-  border-radius: 50%;
-  box-shadow: 0 0 12px #aac5b430;
+.local-badge svg {
+  color: var(--safe);
 }
 .intro {
   display: flex;
   justify-content: space-between;
   align-items: center;
   gap: 24px;
-  padding: 42px 0 36px;
+  padding: 36px 0 28px;
 }
 .intro h1 {
   font-size: clamp(30px, 3.2vw, 48px);
@@ -405,12 +422,9 @@ code {
   line-height: 1.15;
   margin: 12px 0;
 }
-.intro h1 > span {
-  color: #d0b390;
-}
 .intro p {
   font-size: 14px;
-  color: #a1a3a4;
+  color: var(--ink-2);
   margin: 0;
   text-wrap: pretty;
 }
@@ -439,7 +453,7 @@ code {
   border-color: #edece6;
 }
 .button.primary:hover {
-  background: #fff;
+  background: var(--ink-strong);
 }
 .button.secondary {
   background: #25282a;
@@ -463,13 +477,13 @@ code {
 .text-button {
   display: flex;
   align-items: center;
-  gap: 7px;
+  gap: 8px;
   font-size: 11px;
-  color: #b8babb;
-  min-height: 32px;
+  color: var(--ink-2);
+  min-height: 36px;
 }
-.text-button:hover {
-  color: white;
+.text-button:hover:not(:disabled) {
+  color: var(--ink-strong);
 }
 .icon-button {
   display: inline-grid;
@@ -479,7 +493,7 @@ code {
 }
 .workspace {
   display: grid;
-  grid-template-columns: 1fr 1.13fr;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.13fr);
   gap: 34px;
   align-items: start;
 }
@@ -491,30 +505,19 @@ code {
   align-items: center;
   justify-content: space-between;
   min-height: 41px;
-  margin-bottom: 15px;
+  margin-bottom: 8px;
 }
 .section-label h2 {
   display: flex;
   align-items: center;
-  gap: 11px;
+  gap: 12px;
   font-size: 13px;
-  font-weight: 500;
-  letter-spacing: 0.1px;
+  font-weight: 600;
+  letter-spacing: -0.1px;
   margin: 0;
 }
-.section-label h2 > span {
-  font: 10px var(--font-mono);
-  color: #a1a3a4;
-}
-.section-label h2 b {
-  font: 10px var(--font-mono);
-  border: 1px solid #393b3d;
-  border-radius: 4px;
-  padding: 3px 6px;
-  color: #aaa;
-}
-/* The source row holds the title, the color space switch and Replace on one
-   line at every width, so nothing in it may wrap or shrink. */
+/* The source row holds the title, the color space switch and, on phones,
+   Upload on one line at every width, so nothing in it may wrap or shrink. */
 .source-panel > .section-label {
   gap: 8px;
 }
@@ -537,9 +540,11 @@ code {
 .palette-panel > .section-label > .value-switch {
   translate: 0 -4.5px;
 }
-/* Sits beside Replace rather than midway along the row. */
+/* The switch sits at the row's far end, beside Upload on phones. */
 .source-panel > .section-label > .colorspace-switch {
   margin-left: auto;
+}
+.source-panel > .section-label > .colorspace-switch:not(:last-child) {
   margin-right: 6px;
 }
 .palette-panel > .section-label {
@@ -558,7 +563,7 @@ code {
   min-height: 18px;
   line-height: 18px;
   font-size: 12px;
-  color: #a1a3a4;
+  color: var(--ink-2);
   white-space: nowrap;
 }
 .source-frame {
@@ -604,7 +609,7 @@ code {
   padding: 7px 12px;
   background: #16191b;
   color: #d9dad6;
-  font-size: 11px;
+  font-size: 12px;
   pointer-events: none;
   animation: stage-hint-in 0.5s 0.4s ease-out both;
 }
@@ -673,7 +678,7 @@ code {
   bottom: 0;
   left: 0;
   right: 0;
-  padding: 44px 17px 17px;
+  padding: 44px 16px 16px;
   background: linear-gradient(transparent, #000b);
   display: flex;
   justify-content: space-between;
@@ -714,11 +719,11 @@ code {
 }
 .sample-row > span {
   font-size: 11px;
-  color: #a1a3a4;
+  color: var(--ink-2);
 }
 .sample-row > div {
   display: flex;
-  gap: 7px;
+  gap: 8px;
 }
 .sample-row button {
   position: relative;
@@ -775,25 +780,30 @@ code {
 }
 .source-actions > span {
   font-size: 10px;
-  color: #a1a3a4;
+  color: var(--ink-2);
 }
 .value-switch {
   display: flex;
-  background: #202325;
+  background: var(--raised);
   padding: 3px;
-  border-radius: 5px;
+  border-radius: 6px;
   gap: 2px;
 }
 .value-switch button {
-  font: 10px var(--font-mono);
-  min-height: 27px;
-  min-width: 39px;
-  border-radius: 3px;
-  color: #a4a7a8;
+  font-size: 11px;
+  font-weight: 500;
+  min-height: 28px;
+  min-width: 40px;
+  padding-inline: 8px;
+  border-radius: 4px;
+  color: var(--ink-2);
+}
+.value-switch button:hover:not([aria-pressed="true"]) {
+  color: var(--ink-strong);
 }
 .value-switch button[aria-pressed="true"] {
-  background: #3b3e40;
-  color: #f5f3ed;
+  background: var(--raised-active);
+  color: var(--ink-strong);
 }
 .palette-fieldset {
   min-width: 0;
@@ -923,7 +933,7 @@ body:has(.swatch[data-slot]) :is(.distribution, .inspector) {
 }
 .swatch-info > span {
   font-size: 10px;
-  color: #a9acad;
+  color: var(--ink-2);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -944,7 +954,10 @@ body:has(.swatch[data-slot]) :is(.distribution, .inspector) {
   letter-spacing: -0.2px;
 }
 .swatch-info button svg {
-  color: #c9cbcc;
+  color: var(--ink-2);
+}
+.swatch-info button:hover svg {
+  color: var(--ink-strong);
 }
 .palette-toolbar {
   display: flex;
@@ -958,17 +971,21 @@ body:has(.swatch[data-slot]) :is(.distribution, .inspector) {
 .count-control {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
   font-size: 11px;
-  color: #acafb0;
+  color: var(--ink-2);
 }
 .count-control button {
   font-size: 18px;
-  min-height: 30px;
-  width: 26px;
-  border: 1px solid #373a3c;
-  border-radius: 5px;
-  color: #e1e2dd;
+  line-height: 1;
+  min-height: 32px;
+  width: 32px;
+  border: 1px solid var(--raised-line);
+  border-radius: 6px;
+  color: var(--ink);
+}
+.count-control button:hover:not(:disabled) {
+  background: var(--raised);
 }
 .count-control output {
   font: 12px var(--font-mono);
@@ -979,15 +996,15 @@ body:has(.swatch[data-slot]) :is(.distribution, .inspector) {
 .sort-label {
   display: flex;
   align-items: center;
-  gap: 9px;
-  color: #a1a3a4;
+  gap: 8px;
+  color: var(--ink-2);
   font-size: 11px;
 }
 .colorspace-switch {
   display: flex;
   align-items: center;
-  gap: 9px;
-  color: #a1a3a4;
+  gap: 8px;
+  color: var(--ink-2);
   font-size: 11px;
 }
 .colorspace-switch:disabled {
@@ -998,24 +1015,28 @@ body:has(.swatch[data-slot]) :is(.distribution, .inspector) {
   display: flex;
   gap: 2px;
   padding: 2px;
-  background: #222527;
-  border: 1px solid #393c3e;
-  border-radius: 5px;
+  background: var(--raised);
+  border: 1px solid var(--raised-line);
+  border-radius: 6px;
 }
 .colorspace-switch label {
   position: relative;
   display: flex;
   align-items: center;
-  font: 10px var(--font-mono);
-  min-height: 26px;
-  padding: 0 9px;
-  border-radius: 3px;
-  color: #a4a7a8;
+  font-size: 11px;
+  font-weight: 500;
+  min-height: 28px;
+  padding: 0 10px;
+  border-radius: 4px;
+  color: var(--ink-2);
   cursor: pointer;
 }
+.colorspace-switch:not(:disabled) label:not(.active):hover {
+  color: var(--ink-strong);
+}
 .colorspace-switch label.active {
-  background: #3b3e40;
-  color: #f5f3ed;
+  background: var(--raised-active);
+  color: var(--ink-strong);
 }
 .colorspace-switch input {
   position: absolute;
@@ -1029,11 +1050,12 @@ body:has(.swatch[data-slot]) :is(.distribution, .inspector) {
   outline-offset: 2px;
 }
 select {
-  background: #222527;
-  color: #dededa;
-  border: 1px solid #393c3e;
-  border-radius: 5px;
-  padding: 7px 9px;
+  background: var(--raised);
+  color: var(--ink);
+  border: 1px solid var(--raised-line);
+  border-radius: 6px;
+  min-height: 34px;
+  padding: 6px 8px;
   font-size: 11px;
 }
 .distribution {
@@ -1049,19 +1071,20 @@ select {
 }
 .palette-hint {
   font-size: 10px;
-  color: #a1a3a4;
+  color: var(--ink-2);
   line-height: 1.5;
   margin: 10px 0 0;
 }
+/* The selected color and the palette's take-away actions close the palette
+   column: the readout on one line, the actions under it. */
 .palette-dock {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
+  flex-direction: column;
+  align-items: flex-start;
   gap: 12px;
-  margin-top: 25px;
-  padding: 16px 0;
-  border-top: 1px solid #333638;
-  border-bottom: 1px solid #333638;
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
 }
 .inspector {
   display: flex;
@@ -1080,19 +1103,19 @@ select {
 }
 .inspector > span {
   font-size: 11px;
-  color: #b5b8b9;
+  color: var(--ink);
 }
 .inspector button {
   font-size: 10px;
-  color: #bfc0bd;
-  min-height: 28px;
+  color: var(--ink-2);
+  min-height: 32px;
 }
 .inspector button:hover {
-  color: #fff;
+  color: var(--ink-strong);
 }
 .dock-actions {
   display: flex;
-  gap: 5px;
+  gap: 8px;
   flex-shrink: 0;
 }
 .workbench {
@@ -1118,8 +1141,8 @@ select {
   padding: 0 2px 12px;
 }
 .workbench-nav > button[aria-selected="true"] {
-  border-color: #e1c6a4;
-  color: #f2f0eb;
+  border-color: var(--focus);
+  color: var(--ink-strong);
 }
 .workbench-nav > button:hover {
   color: #f2f0eb;
@@ -1146,7 +1169,8 @@ select {
 .panel-intro > p {
   font-size: 12px;
   line-height: 1.85;
-  color: #a5a7a8;
+  text-wrap: pretty;
+  color: var(--ink-2);
   max-width: 290px;
   margin-bottom: 18px;
 }
@@ -1290,7 +1314,9 @@ select {
   gap: 7px;
 }
 .site-footer a:hover {
-  color: #fff;
+  color: var(--ink-strong);
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
 .error-banner {
   display: flex;
@@ -1673,9 +1699,6 @@ select {
   .inspector {
     gap: 10px;
   }
-  .inspector > span {
-    display: none;
-  }
   .inspector button {
     font-size: 9px;
   }
@@ -1734,7 +1757,7 @@ select {
   }
   .workspace {
     gap: 22px;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .source-frame {
     height: 310px;
@@ -1788,21 +1811,6 @@ select {
   }
   .distribution {
     margin-top: 9px;
-  }
-  .palette-dock {
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 9px;
-  }
-  .inspector {
-    justify-content: center;
-    width: 100%;
-  }
-  .inspector > span {
-    display: inline;
-  }
-  .dock-actions {
-    justify-content: center;
   }
   .context-panel,
   .export-panel,
@@ -1894,7 +1902,7 @@ select {
    workspace stacks. */
 @media (max-width: 699px) {
   .workspace {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
   .source-panel > .section-label {
     min-height: 35px;
@@ -1947,16 +1955,17 @@ select {
     max-width: 290px;
   }
   /* Upload, the sample moods and the drop/URL row sit below the palette on
-     phones; Replace in the source row keeps upload on the first screen. */
+     phones; Upload in the source row keeps it on the first screen. */
   .phone-source-controls {
-    margin-top: 21px;
+    margin-top: 24px;
+    margin-bottom: 24px;
   }
   .upload-main {
     width: 100%;
     height: 43px;
   }
   .workspace {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 21px;
   }
   .section-label {
@@ -2038,9 +2047,10 @@ select {
     font-size: 9px;
   }
   .palette-dock {
-    margin-top: 19px;
-    padding: 14px 0;
-    gap: 12px;
+    align-items: stretch;
+    margin-top: 16px;
+    padding-top: 12px;
+    gap: 8px;
   }
   .inspector {
     gap: 7px 11px;
@@ -2059,7 +2069,7 @@ select {
     display: none;
   }
   .dock-actions {
-    gap: 1px;
+    gap: 4px;
     justify-content: space-between;
     width: 100%;
   }
@@ -2397,6 +2407,7 @@ select {
   .brand-nav > span,
   .count-control,
   .sort-label,
+  .sort-label select,
   .colorspace-switch,
   .colorspace-switch label,
   .contrast-legend,
@@ -2643,7 +2654,7 @@ select {
   }
 }
 /* On phones the source row's upload control reads "Upload" and has a
-   button's outline; wider screens keep the quieter "Replace" link. */
+   button's outline; wider screens upload from the intro instead. */
 @media (max-width: 580px) {
   .source-upload {
     padding: 0 11px;
@@ -2658,11 +2669,11 @@ select {
     display: none;
   }
 }
-/* At 12px the source row (title, color space switch, Replace) needs about
-   340px, so two columns start at 760px instead of 700px. */
+/* The source row was sized with a third control beside the switch, so two
+   columns still start at 760px instead of 700px. */
 @media (min-width: 700px) and (max-width: 759px) {
   .workspace {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
   .source-panel > .section-label {
     min-height: 35px;
