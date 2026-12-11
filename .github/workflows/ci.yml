@@ -14,7 +14,9 @@ concurrency:
 
 jobs:
   build-and-test:
-    runs-on: ubuntu-latest
+    # Pinned: ubuntu-latest moved to 26.04, where the pinned Playwright
+    # cannot install Chromium. Return to ubuntu-latest after upgrading it.
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
 
