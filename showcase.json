@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "about": "Drop in any image and get its color palette as hex, RGB, HSL, CSS variables or Tailwind.",
+  "live": {
+    "url": "https://palette.samalbanese.com",
+    "public": true
+  },
+  "repo": "https://github.com/samalbanese/palette-extractor",
+  "demo": "live"
+}
