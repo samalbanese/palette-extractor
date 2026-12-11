@@ -1,28 +1,23 @@
 {
   "text": [
     {
+      "element": "div.inspector > button > code",
+      "ink": "rgb(196, 197, 193)",
+      "layers": []
+    },
+    {
       "element": "div.palette-dock > div.dock-actions > button.button",
       "ink": "rgb(189, 192, 193)",
       "layers": []
     },
     {
       "element": "div.palette-dock > div.inspector > span",
-      "ink": "rgb(181, 184, 185)",
-      "layers": []
-    },
-    {
-      "element": "div.palette-title > h2 > b",
-      "ink": "rgb(170, 170, 170)",
-      "layers": []
-    },
-    {
-      "element": "div.palette-title > h2 > span",
-      "ink": "rgb(161, 163, 164)",
+      "ink": "rgb(241, 240, 235)",
       "layers": []
     },
     {
       "element": "div.palette-toolbar > div.count-control > button",
-      "ink": "rgb(225, 226, 221)",
+      "ink": "rgb(241, 240, 235)",
       "layers": []
     },
     {
@@ -32,7 +27,7 @@
     },
     {
       "element": "div.palette-toolbar > div.count-control > span",
-      "ink": "rgb(172, 175, 176)",
+      "ink": "rgb(196, 197, 193)",
       "layers": []
     },
     {
@@ -42,12 +37,7 @@
     },
     {
       "element": "div.section-label > div.palette-title > p.color-comparison",
-      "ink": "rgb(161, 163, 164)",
-      "layers": []
-    },
-    {
-      "element": "div.section-label > h2 > span",
-      "ink": "rgb(161, 163, 164)",
+      "ink": "rgb(196, 197, 193)",
       "layers": []
     },
     {
@@ -57,37 +47,32 @@
     },
     {
       "element": "div.swatch-motion > div.swatch-info > span",
-      "ink": "rgb(169, 172, 173)",
+      "ink": "rgb(196, 197, 193)",
       "layers": []
     },
     {
       "element": "div.workspace > section.palette-panel > button.text-button",
-      "ink": "rgb(184, 186, 187)",
+      "ink": "rgb(196, 197, 193)",
       "layers": []
     },
     {
       "element": "div.workspace > section.palette-panel > p.palette-hint",
-      "ink": "rgb(161, 163, 164)",
+      "ink": "rgb(196, 197, 193)",
       "layers": []
     },
     {
       "element": "section.intro > div > p",
-      "ink": "rgb(161, 163, 164)",
+      "ink": "rgb(196, 197, 193)",
       "layers": []
     },
     {
       "element": "section.palette-panel > div.palette-toolbar > label.sort-label",
-      "ink": "rgb(161, 163, 164)",
+      "ink": "rgb(196, 197, 193)",
       "layers": []
     },
     {
       "element": "section.source-panel > div.sample-row > span",
-      "ink": "rgb(161, 163, 164)",
-      "layers": []
-    },
-    {
-      "element": "section.source-panel > div.section-label > button.text-button",
-      "ink": "rgb(184, 186, 187)",
+      "ink": "rgb(196, 197, 193)",
       "layers": []
     },
     {
@@ -102,12 +87,27 @@
     },
     {
       "element": "section.source-panel > div.source-actions > button.text-button",
-      "ink": "rgb(184, 186, 187)",
+      "ink": "rgb(196, 197, 193)",
       "layers": []
     },
     {
       "element": "section.source-panel > div.source-actions > span",
-      "ink": "rgb(161, 163, 164)",
+      "ink": "rgb(196, 197, 193)",
+      "layers": []
+    },
+    {
+      "element": "section.workbench > div.workbench-nav > button",
+      "ink": "rgb(161, 165, 167)",
+      "layers": []
+    },
+    {
+      "element": "section.workbench > div.workbench-nav > button",
+      "ink": "rgb(242, 240, 235)",
+      "layers": []
+    },
+    {
+      "element": "section.workbench > div.workbench-nav > button",
+      "ink": "rgb(250, 249, 244)",
       "layers": []
     }
   ],
@@ -184,6 +184,11 @@
     },
     {
       "element": "section.source-panel > div.source-actions > button.text-button",
+      "color": "rgb(228, 195, 151)",
+      "alpha": 1
+    },
+    {
+      "element": "section.workbench > div.workbench-nav > button",
       "color": "rgb(228, 195, 151)",
       "alpha": 1
     }

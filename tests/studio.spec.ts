@@ -109,7 +109,7 @@ test("copy formats, sort, locking and count preserve the user palette", async ({
   await page.getByRole("button", { name: "Unlock all", exact: true }).click();
   await ready(page);
   await expect(page.locator(".palette-hint").first()).toContainText(
-    "Bar widths",
+    "Each bar's width",
   );
 });
 

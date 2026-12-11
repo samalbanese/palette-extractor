@@ -83,10 +83,10 @@ export function ThemePreview({
   return (
     <section className="context-panel" aria-label="Palette in context">
       <div className="panel-intro theme-intro">
-        <h2>See the possibilities.</h2>
+        <h2>Your palette, on a real design.</h2>
         <p>
-          A small identity, made entirely from your palette. Change the image
-          and watch it take on a new character.
+          A small brand identity built only from your colors. It changes with
+          every photo.
         </p>
         <button
           className="button secondary"
